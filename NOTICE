@@ -1,0 +1,8 @@
+AI4 Care Sign-off
+Copyright 2026 The Singulant
+
+Licensed under the Apache License, Version 2.0.
+
+This product includes software developed by The Singulant as part of AI4 Gate for Documents
+(https://github.com/TheSingulant/ai4-gate-documents, Apache-2.0): canonical JSON encoding and
+Ed25519 key helpers (src/ai4_care/canonical.py, src/ai4_care/keys.py).

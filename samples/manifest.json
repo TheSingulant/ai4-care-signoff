@@ -1,0 +1,75 @@
+{
+  "packet-a-agree": {
+    "title": "Packet A: documents agree",
+    "summary": "Discharge summary, two bottle labels and a home care plan that all say the same thing.",
+    "patient": "Jordan Ellis (SYNTHETIC)",
+    "files": [
+      {
+        "name": "discharge-summary.pdf",
+        "kind": "discharge_summary"
+      },
+      {
+        "name": "home-care-plan.pdf",
+        "kind": "home_care_plan"
+      },
+      {
+        "name": "label-amoxicillin.jpg",
+        "kind": "medicine_label"
+      },
+      {
+        "name": "label-atorvastatin.jpg",
+        "kind": "medicine_label"
+      }
+    ]
+  },
+  "packet-b-duplicate": {
+    "title": "Packet B: same medicine under two names",
+    "summary": "The discharge summary lists lisinopril; a bottle label says Prinivil (a brand name for lisinopril) with different directions.",
+    "patient": "Morgan Hale (SYNTHETIC)",
+    "files": [
+      {
+        "name": "discharge-summary.pdf",
+        "kind": "discharge_summary"
+      },
+      {
+        "name": "home-care-plan.pdf",
+        "kind": "home_care_plan"
+      },
+      {
+        "name": "label-metformin.jpg",
+        "kind": "medicine_label"
+      },
+      {
+        "name": "label-prinivil.jpg",
+        "kind": "medicine_label"
+      }
+    ]
+  },
+  "packet-c-mismatch": {
+    "title": "Packet C: dose mismatch and an unclear instruction",
+    "summary": "The discharge summary and the bottle label disagree on the lisinopril dose, and one instruction only says 'take as directed'.",
+    "patient": "Riley Chen (SYNTHETIC)",
+    "files": [
+      {
+        "name": "discharge-summary.pdf",
+        "kind": "discharge_summary"
+      },
+      {
+        "name": "home-care-plan.pdf",
+        "kind": "home_care_plan"
+      },
+      {
+        "name": "label-furosemide.jpg",
+        "kind": "medicine_label"
+      },
+      {
+        "name": "label-lisinopril.jpg",
+        "kind": "medicine_label"
+      },
+      {
+        "name": "label-metoprolol.jpg",
+        "kind": "medicine_label"
+      }
+    ]
+  }
+}
