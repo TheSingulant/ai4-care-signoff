@@ -1,0 +1,148 @@
+{
+ "documents": [
+  {
+   "doc_id": "D1",
+   "filename": "discharge-summary.pdf",
+   "kind": "discharge_summary",
+   "reading": {
+    "document_kind": "discharge_summary",
+    "patient_name_as_written": "Jordan Ellis (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "Amoxicillin",
+      "generic_name_as_written": "",
+      "strength_as_written": "500 mg",
+      "dose_as_written": "1 capsule",
+      "frequency_as_written": "three times daily",
+      "timing_as_written": "",
+      "directions_as_written": "Take 1 capsule by mouth three times daily for 7 days.",
+      "source_quote": "1. Amoxicillin 500 mg capsule. Take 1 capsule by mouth three times daily for 7 days.",
+      "page": 1,
+      "confidence": "high"
+     },
+     {
+      "name_as_written": "Atorvastatin",
+      "generic_name_as_written": "",
+      "strength_as_written": "20 mg",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "once daily",
+      "timing_as_written": "at bedtime",
+      "directions_as_written": "Take 1 tablet by mouth once daily at bedtime.",
+      "source_quote": "2. Atorvastatin 20 mg tablet. Take 1 tablet by mouth once daily at bedtime.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  },
+  {
+   "doc_id": "D2",
+   "filename": "home-care-plan.pdf",
+   "kind": "home_care_plan",
+   "reading": {
+    "document_kind": "home_care_plan",
+    "patient_name_as_written": "Jordan Ellis (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "amoxicillin",
+      "generic_name_as_written": "",
+      "strength_as_written": "500 mg",
+      "dose_as_written": "1 capsule",
+      "frequency_as_written": "",
+      "timing_as_written": "Morning (8:00 AM), with breakfast",
+      "directions_as_written": "Morning (8:00 AM): amoxicillin 500 mg, 1 capsule with breakfast.",
+      "source_quote": "Morning (8:00 AM): amoxicillin 500 mg, 1 capsule with breakfast.",
+      "page": 1,
+      "confidence": "high"
+     },
+     {
+      "name_as_written": "amoxicillin",
+      "generic_name_as_written": "",
+      "strength_as_written": "500 mg",
+      "dose_as_written": "1 capsule",
+      "frequency_as_written": "",
+      "timing_as_written": "Afternoon (2:00 PM)",
+      "directions_as_written": "Afternoon (2:00 PM): amoxicillin 500 mg, 1 capsule.",
+      "source_quote": "Afternoon (2:00 PM): amoxicillin 500 mg, 1 capsule.",
+      "page": 1,
+      "confidence": "high"
+     },
+     {
+      "name_as_written": "amoxicillin",
+      "generic_name_as_written": "",
+      "strength_as_written": "500 mg",
+      "dose_as_written": "1 capsule",
+      "frequency_as_written": "",
+      "timing_as_written": "Evening (8:00 PM), with dinner",
+      "directions_as_written": "Evening (8:00 PM): amoxicillin 500 mg, 1 capsule with dinner.",
+      "source_quote": "Evening (8:00 PM): amoxicillin 500 mg, 1 capsule with dinner.",
+      "page": 1,
+      "confidence": "high"
+     },
+     {
+      "name_as_written": "atorvastatin",
+      "generic_name_as_written": "",
+      "strength_as_written": "20 mg",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "",
+      "timing_as_written": "Bedtime (10:00 PM)",
+      "directions_as_written": "Bedtime (10:00 PM): atorvastatin 20 mg, 1 tablet.",
+      "source_quote": "Bedtime (10:00 PM): atorvastatin 20 mg, 1 tablet.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  },
+  {
+   "doc_id": "D3",
+   "filename": "label-amoxicillin.jpg",
+   "kind": "medicine_label",
+   "reading": {
+    "document_kind": "medicine_label",
+    "patient_name_as_written": "JORDAN ELLIS (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "AMOXICILLIN",
+      "generic_name_as_written": "AMOXICILLIN",
+      "strength_as_written": "500 MG",
+      "dose_as_written": "1 capsule",
+      "frequency_as_written": "three times daily",
+      "timing_as_written": "",
+      "directions_as_written": "Take 1 capsule by mouth three times daily for 7 days.",
+      "source_quote": "AMOXICILLIN 500 MG CAPSULES Generic for: Amoxil Take 1 capsule by mouth three times daily for 7 days.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  },
+  {
+   "doc_id": "D4",
+   "filename": "label-atorvastatin.jpg",
+   "kind": "medicine_label",
+   "reading": {
+    "document_kind": "medicine_label",
+    "patient_name_as_written": "JORDAN ELLIS (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "ATORVASTATIN",
+      "generic_name_as_written": "ATORVASTATIN",
+      "strength_as_written": "20 MG",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "once daily",
+      "timing_as_written": "at bedtime",
+      "directions_as_written": "Take 1 tablet by mouth once daily at bedtime.",
+      "source_quote": "ATORVASTATIN 20 MG TABLETS Generic for: Lipitor Take 1 tablet by mouth once daily at bedtime.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  }
+ ]
+}

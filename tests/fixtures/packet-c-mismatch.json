@@ -1,0 +1,172 @@
+{
+ "documents": [
+  {
+   "doc_id": "D1",
+   "filename": "discharge-summary.pdf",
+   "kind": "discharge_summary",
+   "reading": {
+    "document_kind": "discharge_summary",
+    "patient_name_as_written": "Riley Chen (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "Lisinopril",
+      "generic_name_as_written": "",
+      "strength_as_written": "10 mg",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "once daily",
+      "timing_as_written": "in the morning",
+      "directions_as_written": "Take 1 tablet by mouth once daily in the morning.",
+      "source_quote": "1. Lisinopril 10 mg tablet. Take 1 tablet by mouth once daily in the morning.",
+      "page": 1,
+      "confidence": "high"
+     },
+     {
+      "name_as_written": "Furosemide",
+      "generic_name_as_written": "",
+      "strength_as_written": "20 mg",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "once daily",
+      "timing_as_written": "in the morning",
+      "directions_as_written": "Take 1 tablet by mouth once daily in the morning.",
+      "source_quote": "2. Furosemide 20 mg tablet. Take 1 tablet by mouth once daily in the morning.",
+      "page": 1,
+      "confidence": "high"
+     },
+     {
+      "name_as_written": "Metoprolol succinate",
+      "generic_name_as_written": "",
+      "strength_as_written": "25 mg",
+      "dose_as_written": "",
+      "frequency_as_written": "",
+      "timing_as_written": "",
+      "directions_as_written": "Take as directed.",
+      "source_quote": "3. Metoprolol succinate 25 mg tablet. Take as directed.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  },
+  {
+   "doc_id": "D2",
+   "filename": "home-care-plan.pdf",
+   "kind": "home_care_plan",
+   "reading": {
+    "document_kind": "home_care_plan",
+    "patient_name_as_written": "Riley Chen (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "lisinopril",
+      "generic_name_as_written": "",
+      "strength_as_written": "",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "",
+      "timing_as_written": "Morning (8:00 AM)",
+      "directions_as_written": "Morning (8:00 AM): lisinopril, 1 tablet.",
+      "source_quote": "Morning (8:00 AM): lisinopril, 1 tablet.",
+      "page": 1,
+      "confidence": "high"
+     },
+     {
+      "name_as_written": "furosemide",
+      "generic_name_as_written": "",
+      "strength_as_written": "20 mg",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "",
+      "timing_as_written": "Morning (8:00 AM)",
+      "directions_as_written": "Morning (8:00 AM): furosemide 20 mg, 1 tablet.",
+      "source_quote": "Morning (8:00 AM): furosemide 20 mg, 1 tablet.",
+      "page": 1,
+      "confidence": "high"
+     },
+     {
+      "name_as_written": "Metoprolol succinate",
+      "generic_name_as_written": "",
+      "strength_as_written": "25 mg",
+      "dose_as_written": "",
+      "frequency_as_written": "",
+      "timing_as_written": "",
+      "directions_as_written": "Metoprolol succinate 25 mg: as directed.",
+      "source_quote": "Metoprolol succinate 25 mg: as directed.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  },
+  {
+   "doc_id": "D3",
+   "filename": "label-furosemide.jpg",
+   "kind": "medicine_label",
+   "reading": {
+    "document_kind": "medicine_label",
+    "patient_name_as_written": "RILEY CHEN (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "FUROSEMIDE",
+      "generic_name_as_written": "FUROSEMIDE",
+      "strength_as_written": "20 MG",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "once daily",
+      "timing_as_written": "in the morning",
+      "directions_as_written": "Take 1 tablet by mouth once daily in the morning.",
+      "source_quote": "FUROSEMIDE 20 MG TABLETS Generic for: Lasix Take 1 tablet by mouth once daily in the morning.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  },
+  {
+   "doc_id": "D4",
+   "filename": "label-lisinopril.jpg",
+   "kind": "medicine_label",
+   "reading": {
+    "document_kind": "medicine_label",
+    "patient_name_as_written": "RILEY CHEN (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "LISINOPRIL",
+      "generic_name_as_written": "LISINOPRIL",
+      "strength_as_written": "20 MG",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "once daily",
+      "timing_as_written": "in the morning",
+      "directions_as_written": "Take 1 tablet by mouth once daily in the morning.",
+      "source_quote": "LISINOPRIL 20 MG TABLETS Generic for: Zestril Take 1 tablet by mouth once daily in the morning.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  },
+  {
+   "doc_id": "D5",
+   "filename": "label-metoprolol.jpg",
+   "kind": "medicine_label",
+   "reading": {
+    "document_kind": "medicine_label",
+    "patient_name_as_written": "RILEY CHEN (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "METOPROLOL SUCCINATE",
+      "generic_name_as_written": "",
+      "strength_as_written": "25 MG",
+      "dose_as_written": "",
+      "frequency_as_written": "",
+      "timing_as_written": "",
+      "directions_as_written": "Take as directed.",
+      "source_quote": "METOPROLOL SUCCINATE 25 MG Extended-release tablets Take as directed.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  }
+ ]
+}

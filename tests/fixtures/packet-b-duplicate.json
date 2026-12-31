@@ -1,0 +1,136 @@
+{
+ "documents": [
+  {
+   "doc_id": "D1",
+   "filename": "discharge-summary.pdf",
+   "kind": "discharge_summary",
+   "reading": {
+    "document_kind": "discharge_summary",
+    "patient_name_as_written": "Morgan Hale (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "Lisinopril",
+      "generic_name_as_written": "",
+      "strength_as_written": "10 mg",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "once daily",
+      "timing_as_written": "in the morning",
+      "directions_as_written": "Take 1 tablet by mouth once daily in the morning.",
+      "source_quote": "1. Lisinopril 10 mg tablet. Take 1 tablet by mouth once daily in the morning.",
+      "page": 1,
+      "confidence": "high"
+     },
+     {
+      "name_as_written": "Metformin",
+      "generic_name_as_written": "",
+      "strength_as_written": "500 mg",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "twice daily",
+      "timing_as_written": "with meals",
+      "directions_as_written": "Take 1 tablet by mouth twice daily with meals.",
+      "source_quote": "2. Metformin 500 mg tablet. Take 1 tablet by mouth twice daily with meals.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  },
+  {
+   "doc_id": "D2",
+   "filename": "home-care-plan.pdf",
+   "kind": "home_care_plan",
+   "reading": {
+    "document_kind": "home_care_plan",
+    "patient_name_as_written": "Morgan Hale (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "lisinopril",
+      "generic_name_as_written": "",
+      "strength_as_written": "10 mg",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "",
+      "timing_as_written": "Morning (8:00 AM)",
+      "directions_as_written": "Morning (8:00 AM): lisinopril 10 mg, 1 tablet.",
+      "source_quote": "Morning (8:00 AM): lisinopril 10 mg, 1 tablet.",
+      "page": 1,
+      "confidence": "high"
+     },
+     {
+      "name_as_written": "metformin",
+      "generic_name_as_written": "",
+      "strength_as_written": "500 mg",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "",
+      "timing_as_written": "Morning (8:00 AM), with breakfast",
+      "directions_as_written": "Morning (8:00 AM): metformin 500 mg, 1 tablet with breakfast.",
+      "source_quote": "Morning (8:00 AM): metformin 500 mg, 1 tablet with breakfast.",
+      "page": 1,
+      "confidence": "high"
+     },
+     {
+      "name_as_written": "metformin",
+      "generic_name_as_written": "",
+      "strength_as_written": "500 mg",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "",
+      "timing_as_written": "Evening (6:00 PM), with dinner",
+      "directions_as_written": "Evening (6:00 PM): metformin 500 mg, 1 tablet with dinner.",
+      "source_quote": "Evening (6:00 PM): metformin 500 mg, 1 tablet with dinner.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  },
+  {
+   "doc_id": "D3",
+   "filename": "label-metformin.jpg",
+   "kind": "medicine_label",
+   "reading": {
+    "document_kind": "medicine_label",
+    "patient_name_as_written": "MORGAN HALE (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "METFORMIN 500 MG TABLETS",
+      "generic_name_as_written": "",
+      "strength_as_written": "500 MG",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "twice daily",
+      "timing_as_written": "with meals",
+      "directions_as_written": "Take 1 tablet by mouth twice daily with meals.",
+      "source_quote": "METFORMIN 500 MG TABLETS Generic for: Glucophage Take 1 tablet by mouth twice daily with meals.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  },
+  {
+   "doc_id": "D4",
+   "filename": "label-prinivil.jpg",
+   "kind": "medicine_label",
+   "reading": {
+    "document_kind": "medicine_label",
+    "patient_name_as_written": "MORGAN HALE (SYNTHETIC)",
+    "medications": [
+     {
+      "name_as_written": "PRINIVIL",
+      "generic_name_as_written": "Lisinopril",
+      "strength_as_written": "10 MG",
+      "dose_as_written": "1 tablet",
+      "frequency_as_written": "twice daily",
+      "timing_as_written": "",
+      "directions_as_written": "Take 1 tablet by mouth twice daily.",
+      "source_quote": "PRINIVIL 10 MG TABLETS (Lisinopril) Take 1 tablet by mouth twice daily.",
+      "page": 1,
+      "confidence": "high"
+     }
+    ],
+    "legibility_notes": ""
+   }
+  }
+ ]
+}
