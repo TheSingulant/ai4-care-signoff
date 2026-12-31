@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI⁴ Care Sign-off · The Singulant</title>
+<meta name="description" content="Gemini reads discharge papers and medicine labels, plain checks flag where the documents disagree, and a caregiver signs off with a signed receipt. Synthetic demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="banner">
+  <span><b>Demo with synthetic data only. Not medical advice.</b> AI⁴ Care Sign-off organizes what your documents say.</span>
+  <span>Ask a pharmacist or clinician before changing any medicine.</span>
+</div>
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <div class="brand">The Singulant / AI⁴ · Gemini API New Year Hackathon</div>
+      <h1>AI⁴ Care Sign-off</h1>
+    </div>
+    <nav><a href="/verify">Verify a receipt</a><a href="https://github.com/TheSingulant/ai4-care-signoff" rel="noopener">Source</a></nav>
+  </header>
+
+  <div class="lede">
+    <p class="big">Discharge papers, bottle labels and a home care plan, checked against each other before anyone signs off.</p>
+    <div>
+      <p>Gemini reads each document and quotes where every line came from. Plain code compares the documents and flags where they disagree or are unclear. Gemini explains each flag in plain language and drafts questions for the pharmacist. A caregiver reviews every flag and signs off, and AI⁴ issues a signed receipt bound to the exact documents.</p>
+      <div class="pipeline">
+        <div><div class="n">01</div><div class="t">Documents</div><div class="d">Synthetic packet</div></div>
+        <div><div class="n">02</div><div class="t">Gemini reads</div><div class="d">Structured, cited</div></div>
+        <div><div class="n">03</div><div class="t">Code checks</div><div class="d">Deterministic</div></div>
+        <div><div class="n">04</div><div class="t">Caregiver decides</div><div class="d">Every flag reviewed</div></div>
+        <div><div class="n">05</div><div class="t">Signed receipt</div><div class="d">Tamper-evident</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="step" id="step-pick">
+    <div class="step-head"><div class="step-no">Step 01 · Packet</div><h2>Choose a synthetic care packet</h2></div>
+    <div class="packets" id="packets"></div>
+    <div class="upload-row">
+      <label class="btn ghost" for="upload" style="display:inline-block;border:1px solid var(--ink);padding:8px 14px;cursor:pointer;color:var(--ink)">Upload synthetic documents</label>
+      <input id="upload" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" class="hidden">
+      <span>PDF or photo, up to 8 files. Synthetic documents only; files are processed in memory and not stored.</span>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section class="step hidden" id="step-read">
+    <div class="step-head"><div class="step-no">Step 02 · Gemini reads</div><h2 id="packet-title">What the documents say</h2></div>
+    <div class="docs" id="docs"></div>
+    <table id="lines">
+      <thead><tr><th>Source</th><th>Medicine as written</th><th>Strength</th><th>Directions as written</th><th>Quoted from the document</th><th>Read</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="step hidden" id="step-check">
+    <div class="step-head"><div class="step-no">Step 03 · Code checks</div><h2>Draft schedule and flags</h2></div>
+    <div class="cols">
+      <div>
+        <div class="kicker">Draft daily schedule · built only from the documents</div>
+        <div class="timeline" id="timeline"></div>
+        <div class="held" id="held"></div>
+      </div>
+      <div>
+        <div class="kicker">How the checks work</div>
+        <p style="color:var(--ink-2);font-size:13.5px">Plain code, not the model, compares medicine names (including brand and generic names for the same medicine), strengths, amounts, frequencies and times across the documents. It also marks instructions such as “as directed” or “as needed” as unclear. A medicine with any flag is held out of the draft schedule until the caregiver reviews it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step hidden" id="step-review">
+    <div class="step-head"><div class="step-no">Step 04 · Caregiver decides</div><h2>Review each flag</h2></div>
+    <p class="overview" id="overview"></p>
+    <div class="flags" id="flags"></div>
+    <div style="margin-top:26px">
+      <div class="kicker">Questions for your pharmacist · drafted by Gemini</div>
+      <ol class="questions" id="questions"></ol>
+    </div>
+  </section>
+
+  <section class="step hidden" id="step-sign">
+    <div class="step-head"><div class="step-no">Step 05 · Signed receipt</div><h2>Sign off</h2></div>
+    <div class="signrow" id="signrow">
+      <input type="text" id="caregiver" placeholder="Caregiver name or initials (demo)" maxlength="60">
+      <button id="signoff" disabled>Sign off</button>
+      <span class="status" id="sign-status"></span>
+    </div>
+    <div id="receipt"></div>
+  </section>
+
+  <footer>
+    <span>The Singulant / AI⁴ · AI⁴ Care Sign-off · Synthetic demo, not medical advice.</span>
+    <span id="foot-model"></span>
+  </footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

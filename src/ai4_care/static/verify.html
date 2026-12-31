@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a receipt · AI⁴ Care Sign-off</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="banner"><span><b>Demo with synthetic data only. Not medical advice.</b></span><span>Ask a pharmacist or clinician before changing any medicine.</span></div>
+<div class="wrap">
+  <header class="mast">
+    <div><div class="brand">The Singulant / AI⁴</div><h1>Verify a receipt</h1></div>
+    <nav><a href="/">Back to the demo</a></nav>
+  </header>
+  <section class="step">
+    <div class="step-head"><div class="step-no">Public verifier</div><h2>Paste a sign-off receipt</h2></div>
+    <p style="color:var(--ink-2);max-width:760px">The server checks the Ed25519 signature against its published signing key and recomputes the binding digests. Optionally add the SHA-256 hashes of the documents you have now, one per line as <span class="mono">filename sha256</span>, to check that no source document changed after sign-off. The same check runs offline with <span class="mono">python -m ai4_care.verify</span>.</p>
+    <div class="cols">
+      <div><div class="kicker">Receipt JSON</div><textarea id="receipt" spellcheck="false"></textarea></div>
+      <div><div class="kicker">Documents on hand (optional)</div><textarea id="docs" spellcheck="false" placeholder="label-lisinopril.jpg 3f0c…"></textarea></div>
+    </div>
+    <div class="signrow" style="margin-top:14px"><button id="go">Verify</button><span class="status" id="status"></span></div>
+    <div id="out"></div>
+    <p class="mono" id="key" style="color:var(--ink-3)"></p>
+  </section>
+</div>
+<script src="/static/verify.js"></script>
+</body>
+</html>
