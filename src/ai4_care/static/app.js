@@ -80,14 +80,84 @@
     document.querySelectorAll("button[data-sample]").forEach((x) => (x.disabled = b));
   }
 
+
+  function openLightbox(src, alt) {
+    const lb = document.createElement("div");
+    lb.className = "lightbox";
+    lb.setAttribute("role", "dialog");
+    lb.innerHTML = `<img src="${esc(src)}" alt="${esc(alt)}"><div class="cap">${esc(alt)} · click anywhere or press Esc to close</div>`;
+    const close = () => { lb.remove(); document.removeEventListener("keydown", onKey); };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    lb.addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(lb);
+  }
+
+  // Sticky progress rail: marks finished steps and the step in view.
+  const RAIL = ["step-pick", "step-read", "step-check", "step-review", "step-sign"];
+  function updateRail() {
+    const rail = $("rail");
+    if (!rail) return;
+    rail.classList.toggle("on", !!packet);
+    let current = "step-pick";
+    RAIL.forEach((id) => {
+      const el = $(id);
+      if (el && !el.classList.contains("hidden") && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = id;
+    });
+    const ci = RAIL.indexOf(current);
+    rail.querySelectorAll("li").forEach((li) => {
+      const i = RAIL.indexOf(li.dataset.step);
+      li.classList.toggle("now", i === ci);
+      let done = i < ci;
+      if (packet && li.dataset.step === "step-review") done = packet.flags.every((f) => packet.decisions[f.flag_id]);
+      if (packet && li.dataset.step === "step-sign") done = !!packet.receipt;
+      li.classList.toggle("done", done && i !== ci);
+    });
+  }
+  window.addEventListener("scroll", () => window.requestAnimationFrame(updateRail), { passive: true });
+
+  function bindingDiagram(b) {
+    const inputs = [
+      ["Source documents", b.documents.length + " × SHA-256", b.documents_sha256],
+      ["What Gemini read", "extraction", b.extraction_sha256],
+      ["Flags", "checks", b.flags_sha256],
+      ["Draft schedule", "schedule", b.schedule_sha256],
+      ["Review decisions", b.decisions.length + " decision" + (b.decisions.length === 1 ? "" : "s"), null],
+    ];
+    const W = 1200, rowH = 46, top = 26;
+    const H = top + inputs.length * rowH + 10;
+    const midY = top + ((inputs.length - 1) * rowH) / 2 + 14;
+    let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="What the sign-off is bound to" font-family="Inter Tight, sans-serif">`;
+    g += `<text x="0" y="14" font-size="11" letter-spacing="1.4" fill="#7A776E">BOUND TOGETHER AT SIGN-OFF</text>`;
+    inputs.forEach(([label, sub, h], i) => {
+      const y = top + i * rowH;
+      g += `<rect x="0.5" y="${y}" width="300" height="34" fill="none" stroke="#1C1B18" stroke-width="1"/>`;
+      g += `<text x="12" y="${y + 21}" font-size="14" fill="#1C1B18">${esc(label)}</text>`;
+      g += `<text x="288" y="${y + 21}" font-size="11" text-anchor="end" font-family="IBM Plex Mono, monospace" fill="#7A776E">${esc(h ? short(h) : sub)}</text>`;
+      g += `<path d="M300 ${y + 17} H 420 C 470 ${y + 17}, 470 ${midY}, 520 ${midY}" fill="none" stroke="#1C1B18" stroke-width="1"/>`;
+    });
+    g += `<rect x="520.5" y="${midY - 26}" width="250" height="52" fill="none" stroke="#1C1B18" stroke-width="1"/>`;
+    g += `<text x="645" y="${midY - 4}" font-size="14" text-anchor="middle" fill="#1C1B18">Binding digest</text>`;
+    g += `<text x="645" y="${midY + 15}" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace" fill="#7A776E">${esc(short(b.binding_sha256))}</text>`;
+    g += `<path d="M770 ${midY} H 880" fill="none" stroke="#1C1B18" stroke-width="1"/>`;
+    g += `<path d="M872 ${midY - 5} L 880 ${midY} L 872 ${midY + 5}" fill="none" stroke="#1C1B18" stroke-width="1"/>`;
+    g += `<rect x="880.5" y="${midY - 26}" width="318" height="52" fill="none" stroke="#1C1B18" stroke-width="1"/>`;
+    g += `<text x="1039" y="${midY - 4}" font-size="14" text-anchor="middle" fill="#1C1B18">Ed25519 signature</text>`;
+    g += `<text x="1039" y="${midY + 15}" font-size="11" text-anchor="middle" fill="#4A4842">any change to a bound item breaks verification</text>`;
+    g += `</svg>`;
+    return `<div class="binding">${g}</div>`;
+  }
+
   function render() {
-    ["step-read", "step-check", "step-review", "step-sign"].forEach((id) => $(id).classList.remove("hidden"));
+    ["step-read", "step-check", "step-review", "step-voice", "step-sign"].forEach((id) => $(id).classList.remove("hidden"));
+    if (window.AI4Voice) window.AI4Voice.reset();
     $("packet-title").textContent = packet.label;
     renderDocs();
     renderSchedule();
     renderFlags();
     renderSign();
     $("step-read").scrollIntoView({ behavior: "smooth", block: "start" });
+    updateRail();
   }
 
   function renderDocs() {
@@ -96,9 +166,10 @@
       <div class="doc">
         <div class="imgbox"><img alt="${esc(d.filename)}" src="/api/packets/${packet.packet_id}/docs/${d.doc_id}/page/1.png"></div>
         <div class="meta"><span class="k">${esc(d.kind_label)}</span><span>${esc(d.filename)}</span></div>
-        <div class="hash">SHA-256 ${esc(d.sha256)}</div>
+        <div class="hash" title="SHA-256 ${esc(d.sha256)}">SHA-256 ${esc(d.sha256.slice(0, 16))}…${esc(d.sha256.slice(-8))}</div>
         <div class="hash">${d.read_reused ? "Gemini read (same file, earlier live result)" : "Live Gemini read"} · ${esc(d.read_model)} · ${(d.read_ms / 1000).toFixed(1)} s</div>
       </div>`).join("");
+    docs.querySelectorAll(".imgbox img").forEach((img) => img.parentElement.addEventListener("click", () => openLightbox(img.src, img.alt)));
     const tb = $("lines").querySelector("tbody");
     const rows = [];
     packet.documents.forEach((d) => {
@@ -175,6 +246,7 @@
       packet.decisions = r.decisions;
       renderFlags();
       renderSign();
+      updateRail();
     } catch (e) {
       status(e.message, true);
     }
@@ -217,6 +289,7 @@
         ["Signer key id", esc(r.signer_key_id)],
         ["Signature", esc(r.signature)],
       ])}
+      ${bindingDiagram(b)}
       <div class="receipt-actions">
         <button class="ghost small" id="dl-receipt">Download receipt (JSON)</button>
         <button class="small" id="verify-asis">Verify with the documents on file</button>
@@ -270,6 +343,7 @@
   });
   $("upload").addEventListener("change", (e) => startUpload(e.target.files));
 
+  if (window.AI4Voice) window.AI4Voice.bind(() => (packet ? packet.packet_id : ""));
   loadSamples().catch((e) => status(e.message, true));
   api("/api/info").then((i) => { $("foot-model").textContent = `Gemini model: ${i.model} · signer key ${short(i.signer_key_id)}`; }).catch(() => {});
 })();

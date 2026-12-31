@@ -77,13 +77,14 @@ button.choice[aria-pressed="true"] { background: var(--ink); color: var(--paper)
 
 .hidden { display: none !important; }
 
-.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0; border-top: 1px solid var(--rule-strong); }
+.docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border-top: 1px solid var(--rule-strong); }
 .doc { border-right: 1px solid var(--rule); padding: 14px 16px 16px 0; }
 .doc + .doc { padding-left: 16px; }
 .doc:last-child { border-right: 0; }
 .doc .imgbox { border: 1px solid var(--rule); background: #fff; aspect-ratio: 17 / 13; overflow: hidden; display: flex; align-items: flex-start; justify-content: center; }
 .doc img { width: 100%; height: 100%; object-fit: contain; object-position: top; }
-.doc .meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; }
+.doc .meta { display: flex; flex-direction: column; gap: 1px; margin-top: 8px; font-size: 12px; }
+.doc .meta span:last-child { font-family: var(--mono); font-size: 11px; color: var(--ink-2); overflow-wrap: anywhere; }
 .doc .meta .k { font-weight: 600; }
 .doc .hash { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); word-break: break-all; }
 table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 13.5px; }
@@ -164,4 +165,74 @@ textarea { width: 100%; min-height: 260px; font-family: var(--mono); font-size: 
   .flag { grid-template-columns: 40px 1fr; }
   .flag .review { grid-column: 2; }
   .pipeline { grid-template-columns: 1fr 1fr; }
+  .pipeline div, .pipeline div + div { border-right: 0; border-bottom: 1px solid var(--rule); padding-left: 0; }
+  .docs { grid-template-columns: 1fr 1fr; }
+  .doc, .doc + .doc { padding-left: 0; border-right: 0; }
+  table, thead, tbody, tr, td, th { display: block; }
+  thead { display: none; }
+  tr { border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  td { border-bottom: 0; padding: 2px 0; }
+  .kv { grid-template-columns: 1fr; }
+  .kv .k { border-bottom: 0; padding-bottom: 0; }
+  .slot { grid-template-columns: 100px 1fr; }
+  .item { grid-template-columns: 1fr; gap: 2px; }
+  .quote { grid-template-columns: 1fr; gap: 2px; }
+  h2 { font-size: 26px; }
+  .mast { grid-template-columns: 1fr; gap: 10px; }
+  .binding { overflow-x: auto; }
+  .binding svg { min-width: 760px; }
 }
+@media (max-width: 520px) {
+  .docs { grid-template-columns: 1fr; }
+  .pipeline { grid-template-columns: 1fr; }
+}
+
+/* Voice read-back (Gemini Live stretch) */
+.stretch { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--ink-3); border-bottom: 1px solid var(--rule); margin-left: 4px; }
+.voice { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; border-top: 1px solid var(--rule-strong); padding-top: 18px; }
+.voice-note { margin: 0 0 16px; color: var(--ink-2); font-size: 13.5px; }
+.voice-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.voice-ask { display: flex; gap: 10px; margin-top: 12px; }
+.voice-ask input { flex: 1; }
+.voice-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+.voice-log { border-left: 1px solid var(--rule); padding-left: 24px; min-height: 160px; max-height: 360px; overflow-y: auto; }
+.voice-empty { font-family: var(--serif); font-style: italic; color: var(--ink-3); font-size: 17px; }
+.vline { display: grid; grid-template-columns: 100px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.vwho { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding-top: 4px; }
+.vtext { font-family: var(--serif); font-size: 18px; line-height: 1.35; }
+#voice-talk[aria-pressed="true"] { background: var(--flag); border-color: var(--flag); color: var(--paper); }
+
+/* Polish */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button { transition: background-color .15s ease, color .15s ease; }
+button:not(:disabled):hover { background: #3a3833; }
+button.ghost:not(:disabled):hover, button.choice:not(:disabled):hover { background: var(--paper-2); color: var(--ink); }
+button.choice[aria-pressed="true"]:hover { background: #3a3833; color: var(--paper); }
+.doc .imgbox { cursor: zoom-in; }
+.doc .imgbox:hover { border-color: var(--ink); }
+.lightbox { position: fixed; inset: 0; background: rgba(28, 27, 24, .72); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 30px; cursor: zoom-out; }
+.lightbox img { max-width: min(1100px, 94vw); max-height: 92vh; background: #fff; border: 1px solid var(--ink); }
+.lightbox .cap { position: absolute; left: 30px; bottom: 18px; color: var(--paper); font-family: var(--mono); font-size: 12px; }
+.rail { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule-strong); display: none; }
+.rail.on { display: block; }
+.rail ol { list-style: none; margin: 0 auto; padding: 0 40px; max-width: 1320px; display: grid; grid-template-columns: repeat(5, 1fr); }
+.rail li { padding: 9px 12px 9px 0; font-size: 12px; color: var(--ink-3); border-right: 1px solid var(--rule); display: flex; gap: 8px; align-items: baseline; }
+.rail li + li { padding-left: 12px; }
+.rail li:last-child { border-right: 0; }
+.rail li .n { font-family: var(--mono); font-size: 11px; }
+.rail li.done { color: var(--ink); }
+.rail li.now { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+.binding { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.binding svg { width: 100%; height: auto; display: block; }
+
+@media (max-width: 900px) {
+  .voice { grid-template-columns: 1fr; gap: 18px; }
+  .voice-log { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 12px; }
+  .rail ol { padding: 0 18px; grid-template-columns: repeat(5, auto); justify-content: space-between; }
+  .rail li { border-right: 0; }
+  .rail li span.lbl { display: none; }
+}
+@media print { .rail, .banner { display: none; } }
+
+section.step, .receipt { scroll-margin-top: 52px; }
+.step-head h2 { scroll-margin-top: 52px; }

@@ -9,12 +9,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="banner">
   <span><b>Demo with synthetic data only. Not medical advice.</b> AI⁴ Care Sign-off organizes what your documents say.</span>
   <span>Ask a pharmacist or clinician before changing any medicine.</span>
 </div>
+<nav class="rail" id="rail" aria-label="Progress">
+  <ol>
+    <li data-step="step-pick"><span class="n">01</span><span class="lbl">Packet</span></li>
+    <li data-step="step-read"><span class="n">02</span><span class="lbl">Gemini reads</span></li>
+    <li data-step="step-check"><span class="n">03</span><span class="lbl">Code checks</span></li>
+    <li data-step="step-review"><span class="n">04</span><span class="lbl">Caregiver decides</span></li>
+    <li data-step="step-sign"><span class="n">05</span><span class="lbl">Signed receipt</span></li>
+  </ol>
+</nav>
 <div class="wrap">
   <header class="mast">
     <div>
@@ -83,6 +93,27 @@
     </div>
   </section>
 
+  <section class="step hidden" id="step-voice">
+    <div class="step-head"><div class="step-no">Voice · Gemini Live <span class="stretch">stretch</span></div><h2>Hear the schedule and flags read back</h2></div>
+    <div class="voice">
+      <div class="voice-controls">
+        <p class="voice-note">Gemini Live can read the draft schedule, what is waiting for review, and the pharmacist questions out loud, or answer a spoken or typed question about what the documents say. It gives no medical advice, and it cannot record a decision or sign off. Sign-off stays on screen.</p>
+        <div class="voice-buttons">
+          <button id="voice-start">Start voice</button>
+          <button class="ghost" id="voice-read" disabled>Read the schedule and flags</button>
+          <button class="ghost" id="voice-talk" disabled aria-pressed="false">Hold to talk</button>
+        </div>
+        <div class="voice-ask">
+          <input type="text" id="voice-q" maxlength="240" placeholder="Or type a question, e.g. What is waiting for my review?" aria-label="Type a question for Gemini Live">
+          <button class="ghost" id="voice-ask" disabled>Ask</button>
+        </div>
+        <div class="status" id="voice-status"></div>
+        <div class="voice-meta">Short-lived token from the server · API key never reaches the browser · audio is not stored</div>
+      </div>
+      <div class="voice-log" id="voice-log" aria-live="polite"><div class="voice-empty">The transcript of each spoken turn appears here.</div></div>
+    </div>
+  </section>
+
   <section class="step hidden" id="step-sign">
     <div class="step-head"><div class="step-no">Step 05 · Signed receipt</div><h2>Sign off</h2></div>
     <div class="signrow" id="signrow">
@@ -98,6 +129,7 @@
     <span id="foot-model"></span>
   </footer>
 </div>
+<script src="/static/voice.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

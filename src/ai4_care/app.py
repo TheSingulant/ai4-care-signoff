@@ -6,6 +6,7 @@ Uploaded files are processed in memory and are not written to disk.
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import io
 import json
@@ -22,7 +23,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from ai4_care import extract, explain
+from ai4_care import extract, explain, live
 from ai4_care.checks import KIND_LABEL, build_schedule, run_checks
 from ai4_care.keys import load_or_create
 from ai4_care.receipts import DECISIONS, CareReceiptSigner, build_binding, verify_receipt
@@ -293,7 +294,8 @@ async def security_headers(request: Request, call_next):
     response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Content-Security-Policy",
                                 "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-                                "font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-ancestors 'none'")
+                                "font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com; "
+                                "media-src 'self' blob:; frame-ancestors 'none'")
     return response
 
 
@@ -509,6 +511,48 @@ async def verify_any(request: Request) -> JSONResponse:
         raise HTTPException(400, "documents must be a list of {filename, sha256}")
     return JSONResponse(verify_receipt(receipt, presented_documents=presented, trusted_key_hex=signer.public_key_hex),
                         headers={"Cache-Control": "no-store"})
+
+
+DECISION_LABELS = {"confirmed_as_written": "confirmed as written in the document",
+                   "asked_pharmacist": "asked the pharmacist", "excluded": "left out of the schedule"}
+_voice_hits: dict[str, deque[float]] = defaultdict(deque)
+
+
+def _voice_rate_limit(request: Request) -> None:
+    """Separate hourly cap on ephemeral Live tokens, so voice cannot exhaust the document-read budget."""
+    cap = _env_int("CARE_VOICE_IP_HOURLY_CAP", 20)
+    now = time.time()
+    ip = _client_ip(request)
+    with _lock:
+        hits = _voice_hits[ip]
+        while hits and now - hits[0] > 3600:
+            hits.popleft()
+        if cap > 0 and len(hits) >= cap:
+            raise HTTPException(429, "Voice limit for your network reached. Please try again later.")
+        hits.append(now)
+
+
+@app.post("/api/packets/{packet_id}/live-token")
+async def live_token(packet_id: str, request: Request) -> JSONResponse:
+    """Mint a one-use ephemeral Gemini Live token and return the packet context for voice read-back."""
+    holder: dict[str, Any] = {}
+    session = _session(request, holder)
+    p = _get_packet(session, packet_id)
+    if not os.environ.get("GOOGLE_API_KEY"):
+        raise HTTPException(503, "Voice is not configured on this server.")
+    _voice_rate_limit(request)
+    try:
+        tok = await asyncio.to_thread(live.mint_token)
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(502, f"Could not start a voice session ({type(exc).__name__}).") from exc
+    tok["context"] = live.build_context(p, DECISION_LABELS)
+    tok["voice_enabled"] = True
+    return _finish(tok, holder)
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> FileResponse:
+    return FileResponse(STATIC / "favicon.svg", media_type="image/svg+xml")
 
 
 @app.get("/")

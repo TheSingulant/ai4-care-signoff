@@ -1,5 +1,7 @@
 # AI⁴ Care Sign-off
 
+![AI⁴ Care Sign-off: Gemini reads the documents, plain checks flag disagreements, a caregiver signs off, and the receipt fails if a document is swapped](docs/hero.png)
+
 **Gemini reads discharge papers and medicine labels, plain checks flag where the documents disagree, and a caregiver signs off with a signed receipt.**
 
 Live demo: https://care.thesingulant.ai · Built by **The Singulant / AI⁴** for the Gemini API New Year Virtual Hackathon (Cerebral Valley + Google DeepMind, Dec 31, 2026 – Jan 10, 2027).
@@ -25,6 +27,15 @@ A family caregiver often comes home from the hospital with a discharge summary, 
 6. **The caregiver reviews every flag**: confirmed as written in the document, asked the pharmacist, or left out of the schedule. Sign-off is blocked until every flag has a decision.
 7. **AI⁴ issues a signed receipt** (`ai4-care-receipt/1`). The sign-off is bound (`ai4-care-binding/1`) to the SHA-256 of every source document, what Gemini read, the flags, the schedule and the review decisions, and signed with Ed25519.
 8. **Verify.** The receipt page, the public `/verify` page, or the offline CLI checks the signature and binding. If a source document is swapped or edited after sign-off, verification fails with **SOURCE DOCUMENT CHANGED**. The demo has a "Swap one bottle label, then verify" button.
+
+## Voice read-back (Gemini Live, stretch)
+
+After the flags appear, **Start voice** opens a Gemini Live session (`gemini-live-1`). **Read the schedule and flags** has Gemini Live read the draft schedule, what is held for review, and the pharmacist questions aloud. The caregiver can also **hold to talk** or type a question about what the documents say.
+
+- The server mints a one-use **ephemeral token** (`POST /api/packets/{id}/live-token`) and the browser connects straight to the Live API with it. The API key never reaches the browser.
+- The token is locked to the Live model, to audio replies, and to a system instruction that forbids medical advice and forbids signing off. The browser cannot change those rules.
+- Voice cannot record a review decision or sign off. Sign-off stays a deliberate on-screen action.
+- Each spoken reply is shown as a transcript. Audio is not stored. Voice tokens have their own hourly per-network cap.
 
 ## Try it
 
@@ -61,6 +72,7 @@ pip install pytest httpx && PYTHONPATH=src pytest -q
 |---|---|
 | Read each PDF and label photo into cited JSON | `gemini-helium` document/vision understanding + structured output (`response_schema`) |
 | Explain flags and draft pharmacist questions | `gemini-helium` structured output, constrained to "what the documents say" |
+| Read the schedule and flags aloud, answer spoken or typed questions (stretch) | Gemini Live API `gemini-live-1`, audio replies, ephemeral tokens minted server-side |
 
 The Gemini API key stays on the server. Sample packets reuse an earlier live Gemini reading of the identical file to save quota; the UI labels reused reads. Uploaded files are always read live, processed in memory and not stored. Per-network and global daily caps limit Gemini usage.
 
